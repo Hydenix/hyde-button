@@ -1,4 +1,4 @@
-# hydenix-hyde-button
+# hyde-button
 
 An optional [hydenix](https://github.com/Hydenix/shell) extension for
 [HyDE-Project/hyde-button](https://github.com/HyDE-Project/hyde-button): hyde-button keybinding overlay.
@@ -13,7 +13,7 @@ Builds `hyde-button` with the latest stable Rust from rust-overlay (the crate ne
 Nothing is enabled by default. Add the module to your Home Manager config and switch it on:
 
 ```nix
-# flake.nix (tack: add `hydenix-hyde-button` to your .tack/pins.toml)
+# flake.nix (tack: add `hyde-button` to your .tack/pins.toml)
 inputs.hydenix-hyde-button.url = "github:Hydenix/hyde-button";
 
 # home-manager
