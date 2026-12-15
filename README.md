@@ -14,10 +14,10 @@ Nothing is enabled by default. Add the module to your Home Manager config and sw
 
 ```nix
 # flake.nix (tack: add `hyde-button` to your .tack/pins.toml)
-inputs.hydenix-hyde-button.url = "github:Hydenix/hyde-button";
+inputs.hyde-button.url = "github:Hydenix/hyde-button";
 
 # home-manager
-imports = [ inputs.hydenix-hyde-button.homeModules.default ];
+imports = [ inputs.hyde-button.homeModules.default ];
 hydenix.extensions.hyde-button.enable = true;
 ```
 
