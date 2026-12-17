@@ -1,7 +1,6 @@
 {
   lib,
-  makeRustPlatform,
-  rust-bin,
+  rustPlatform,
   makeWrapper,
   pkg-config,
   libxkbcommon,
@@ -12,14 +11,9 @@
   src,
 }:
 let
-  rust = rust-bin.stable.latest.default;
-  rp = makeRustPlatform {
-    cargo = rust;
-    rustc = rust;
-  };
   runtimeLibs = [ libxkbcommon vulkan-loader libGL wayland ];
 in
-rp.buildRustPackage {
+rustPlatform.buildRustPackage {
   pname = "hyde-button";
   version = (lib.importTOML "${src}/Cargo.toml").workspace.package.version;
 
