@@ -8,6 +8,7 @@
   wayland,
   vulkan-loader,
   libGL,
+  fontconfig,
   src,
 }:
 let
@@ -40,7 +41,9 @@ rp.buildRustPackage {
   doCheck = false;
 
   postFixup = ''
-    wrapProgram $out/bin/hyde-button --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
+    wrapProgram $out/bin/hyde-button \
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
+      --prefix PATH : ${lib.makeBinPath [ fontconfig ]}
   '';
 
   meta = {
