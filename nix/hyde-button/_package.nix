@@ -34,15 +34,10 @@ rp.buildRustPackage {
   nativeBuildInputs = [
     pkg-config
     makeWrapper
-    
   ];
   buildInputs = [ libxkbcommon wayland ];
 
   doCheck = false;
-
-  postInstall = ''
-    :
-  '';
 
   postFixup = ''
     wrapProgram $out/bin/hyde-button --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
