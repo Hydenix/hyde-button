@@ -30,6 +30,5 @@ in
 {
   flake = {
     modules.homeManager.hyde-button = module;
-    homeModules.default = module;
   };
 }
